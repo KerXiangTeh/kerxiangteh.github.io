@@ -1,6 +1,6 @@
 # Security contact for kerxiangteh.com (RFC 9116).
-# Contact points to the contact section, so the email address stays out of plain text.
 Contact: https://kerxiangteh.com/#contact
 Expires: 2027-11-01T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://kerxiangteh.com/.well-known/security.txt
+Canonical: https://www.kerxiangteh.com/.well-known/security.txt

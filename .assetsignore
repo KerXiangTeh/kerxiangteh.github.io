@@ -1,0 +1,13 @@
+# Files in the repo that are not part of the website. Cloudflare doesn't upload files listed here
+# (same syntax as .gitignore). The build also generates a wrangler.jsonc and a .gitignore, which
+# would otherwise be published at the site root.
+.assetsignore
+.gitignore
+.gitattributes
+README.md
+wrangler.json
+wrangler.jsonc
+wrangler.toml
+.wrangler
+node_modules
+legacy
