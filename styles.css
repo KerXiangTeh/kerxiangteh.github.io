@@ -133,16 +133,22 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-of
     backdrop-filter: blur(10px);
 }
 .brand { font-family: var(--display); font-weight: 800; font-stretch: 88%; font-variation-settings: "wdth" 88; font-size: 24px; letter-spacing: -0.01em; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 8px 32px; font: 500 14px var(--mono); }
+.nav-links { position: relative; display: flex; flex-wrap: wrap; gap: 8px 32px; font: 500 14px var(--mono); }
 .nav-links a { color: var(--fg2); padding-bottom: 3px; }
-.nav-links a:hover { color: var(--fg); }
+/* Scroll arrows for the link row on narrow screens. site.js adds .can-left / .can-right to
+   .nav-scroll only when links are hidden on that side, so wide screens never show them. */
+.nav-scroll { position: relative; min-width: 0; }
+.nav-more { display: none; position: absolute; top: 0; bottom: 0; width: 40px; padding: 0; border: 0; color: var(--fg); cursor: pointer; align-items: center; }
+.nav-more svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nav-more-left { left: 0; justify-content: flex-start; background: linear-gradient(90deg, var(--bg) 45%, transparent); }
+.nav-more-right { right: 0; justify-content: flex-end; background: linear-gradient(270deg, var(--bg) 45%, transparent); }
+.nav-scroll.can-left .nav-more-left, .nav-scroll.can-right .nav-more-right { display: flex; }
 /* The section currently in view (set by site.js) */
 .nav-links a.active { color: var(--fg); box-shadow: inset 0 -2px 0 var(--add); }
 .theme-toggle {
     width: 38px; height: 38px; display: grid; place-items: center;
     background: transparent; color: var(--fg); border: 1px solid var(--rule); cursor: pointer;
 }
-.theme-toggle:hover { border-color: var(--fg); }
 .theme-toggle svg { width: 18px; height: 18px; }
 :root[data-theme="light"] .i-sun, :root:not([data-theme="light"]) .i-moon { display: none; }
 html:not(.js) .theme-toggle { display: none; }
@@ -162,7 +168,6 @@ h1 { font-size: calc((var(--content) - 56px) * 0.078); line-height: 0.9; margin-
 .lede { font-size: clamp(20px, 1.6vw, 26px); line-height: 1.32; letter-spacing: -0.005em; text-wrap: pretty; }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin: 26px 0 0; }
 .btn { display: inline-block; background: var(--fg); color: var(--bg); padding: 15px 22px; font-weight: 600; font-size: 17px; line-height: 1.2; }
-.btn:hover { opacity: 0.88; }
 .tlink { font-weight: 600; font-size: 17px; border-bottom: 2px solid var(--fg); padding-bottom: 1px; }
 .facts div { display: grid; grid-template-columns: 76px 1fr; padding: 11px 0; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.35; }
 .facts div:last-child { border-bottom: 1px solid var(--rule); }
@@ -271,7 +276,6 @@ h2 { font-size: clamp(52px, 6.67vw, 112px); line-height: 0.92; }
 .x-org { color: var(--fg2); font-weight: 500; }
 .x-desc { font-size: 16.5px; line-height: 1.45; color: var(--fg2); margin-top: 6px; }
 .inline { border-bottom: 1px solid var(--fg2); }
-.inline:hover { color: var(--fg); border-color: var(--fg); }
 .edu { margin-top: 22px; font-size: 16px; line-height: 1.45; color: var(--fg2); }
 .edu strong { color: var(--fg); }
 .resume-box { margin-top: 40px; border: 1px solid var(--rule-strong); padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
@@ -296,7 +300,6 @@ h2 { font-size: clamp(52px, 6.67vw, 112px); line-height: 0.92; }
 .doors h3 { font-size: 18px; font-weight: 500; line-height: 1.3; margin-bottom: 10px; color: var(--band-fg2); }
 .doors a { display: block; width: fit-content; font: 700 16px/1.7 var(--mono); }
 .doors a::before { content: "+ "; color: var(--add); }
-.doors a:hover { text-decoration: underline; }
 .colophon { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 64px; font: 500 13px var(--mono); color: var(--band-fg2); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -349,16 +352,27 @@ h2 { font-size: clamp(52px, 6.67vw, 112px); line-height: 0.92; }
     ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
     ::view-transition-new(root) { animation: theme-reveal 0.55s ease-in-out; }
     .theme-toggle { transition: border-color 0.2s ease, transform 0.2s ease; }
-    .theme-toggle:hover { transform: rotate(15deg); }
     .theme-toggle svg { animation: icon-in 0.4s ease-out; }
 
     /* Hover */
     .btn { transition: transform 0.15s ease, opacity 0.15s ease; }
-    .btn:hover { transform: translateY(-2px); }
     .nav-links a, .doors a { background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size 0.25s ease, color 0.2s ease; }
-    .nav-links a:hover, .doors a:hover { background-size: 100% 1px; text-decoration: none; }
     .w-row:not(.w-head) { position: relative; }
     .w-row:not(.w-head)::before { content: ""; position: absolute; left: -16px; top: 22px; bottom: 22px; width: 3px; background: var(--fg); transform: scaleY(0); transform-origin: top; transition: transform 0.25s ease; }
+}
+
+/* Hover effects only on devices with a real pointer, so a tap on a phone doesn't leave one stuck on */
+@media (hover: hover) {
+    .nav-links a:hover { color: var(--fg); }
+    .theme-toggle:hover { border-color: var(--fg); }
+    .btn:hover { opacity: 0.88; }
+    .inline:hover { color: var(--fg); border-color: var(--fg); }
+    .doors a:hover { text-decoration: underline; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .theme-toggle:hover { transform: rotate(15deg); }
+    .btn:hover { transform: translateY(-2px); }
+    .nav-links a:hover, .doors a:hover { background-size: 100% 1px; text-decoration: none; }
     .w-row:not(.w-head):hover::before { transform: scaleY(1); }
 }
 
@@ -390,7 +404,7 @@ h2 { font-size: clamp(52px, 6.67vw, 112px); line-height: 0.92; }
 /* Narrow windows and tablets */
 @media (max-width: 1000px) {
     .nav { grid-template-columns: 1fr auto; }
-    .nav-links { grid-column: 1 / -1; order: 3; }
+    .nav-scroll { grid-column: 1 / -1; order: 3; }
     .hero-grid, .split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
     h1 { font-size: calc(var(--content) * 0.15); }
     .hero-about { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 48px; }
@@ -418,6 +432,8 @@ h2 { font-size: clamp(52px, 6.67vw, 112px); line-height: 0.92; }
     .nav-links { flex-wrap: nowrap; gap: 10px; font-size: 12px; overflow-x: auto; scrollbar-width: none; }
     .nav-links::-webkit-scrollbar { display: none; }
     .nav-links a { white-space: nowrap; padding: 4px 0 5px; }
+    /* The row scrolls, which clips anything drawn outside it, so keep the focus ring inside */
+    .nav-links a:focus-visible { outline-offset: -2px; }
     .hero { padding-top: 28px; }
     .hero-about .facts { grid-template-columns: minmax(0, 1fr); }
     .hero-about .facts div:nth-last-child(2) { border-bottom: 0; }
