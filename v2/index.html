@@ -102,45 +102,35 @@
                 </dl>
             </div>
 
-            <figure class="panel" aria-labelledby="pipeline-title">
+            <figure class="panel review" aria-labelledby="review-title">
                 <div class="panel-head">
-                    <span class="badge">PIPELINE</span>
-                    <span class="panel-title" id="pipeline-title">Every scanner, one queue, fixes that ship</span>
+                    <span class="badge">REVIEW</span>
+                    <span class="panel-title" id="review-title">fix: check order ownership before returning it</span>
+                    <span class="panel-tag">Example</span>
                 </div>
-                <div class="panel-sub">Python Lambda forwarders, parsers and webhook receivers across AWS and GCP</div>
-                <ol class="flow">
-                    <li class="stage">
-                        <span class="stage-label">Sources</span>
-                        <ul class="feeds">
-                            <li><b>DAST</b><span>Authenticated scans of Okta-protected apps</span></li>
-                            <li><b>SAST</b><span>Semgrep code scanning</span></li>
-                            <li><b>SCA</b><span>Dependency findings from multiple SCA tools</span></li>
-                        </ul>
-                    </li>
-                    <li class="stage">
-                        <span class="stage-label">Normalize</span>
-                        <p>Findings from every DAST and SCA tool mapped into one format</p>
-                    </li>
-                    <li class="stage">
-                        <span class="stage-label">Triage</span>
-                        <div class="hi-card">
-                            <b>Centralized vulnerability management platform</b>
-                            <span>AI-augmented triage, prioritized with service context</span>
+                <div class="panel-sub review-file"><span>orders/handler.py</span><span><b class="plus">+3</b> <b class="minus">−1</b></span></div>
+                <div class="diff">
+                    <div class="ln"><i>12</i><i>12</i><span class="sign"> </span><code>def handler(event, context):</code></div>
+                    <div class="ln"><i>13</i><i>13</i><span class="sign"> </span><code>    claims = event["requestContext"]["authorizer"]["claims"]</code></div>
+                    <div class="ln"><i>14</i><i>14</i><span class="sign"> </span><code>    order_id = event["pathParameters"]["order_id"]</code></div>
+                    <div class="ln"><i>15</i><i>15</i><span class="sign"> </span><code>    item = table.get_item(Key={"order_id": order_id}).get("Item")</code></div>
+                    <div class="ln del"><i>16</i><i></i><span class="sign">−</span><code>    return {"statusCode": 200, "body": json.dumps(item)}</code></div>
+                    <div class="ln add"><i></i><i>16</i><span class="sign">+</span><code>    <mark>if item is None or item.get("owner_id") != claims["sub"]:</mark></code></div>
+                    <div class="ln add"><i></i><i>17</i><span class="sign">+</span><code>        return {"statusCode": 404}</code></div>
+                    <div class="note">
+                        <div class="note-top">
+                            <span class="ava">KT</span><span class="note-who">kerxiangteh</span>
+                            <span class="note-tags"><b class="risk">API1:2023</b>CWE-639</span>
                         </div>
-                    </li>
-                    <li class="stage">
-                        <span class="stage-label">Ship</span>
-                        <ul class="outs">
-                            <li>+ Remediation guidance engineers can act on</li>
-                            <li>+ Automated retests and drift cleanup</li>
-                            <li>+ Alerting across AWS and GCP</li>
-                        </ul>
-                    </li>
-                </ol>
-                <div class="panel-foot">
-                    <span><b>✓</b>Terraform-managed, OIDC, IAM permission boundaries</span>
-                    <span><b>✓</b>Scan credentials in secret stores</span>
+                        <p>Any signed-in user can read someone else's order by changing the ID in the URL. This checks the order belongs to the caller and returns 404 either way, so IDs can't be probed.</p>
+                    </div>
+                    <div class="ln add"><i></i><i>18</i><span class="sign">+</span><code>    return {"statusCode": 200, "body": json.dumps(item)}</code></div>
                 </div>
+                <div class="panel-foot">
+                    <span><b>✓</b>test: another user's order returns 404</span>
+                    <span><b>✓</b>Semgrep rule added for the whole class</span>
+                </div>
+                <figcaption class="review-cap">An illustrative example of how I review code, not taken from an employer codebase.</figcaption>
             </figure>
         </div>
     </section>
@@ -195,8 +185,55 @@
             <div class="step"><h3>DESIGN</h3><p>Threat models and secure design reviews for web, backend and cloud systems.</p><span class="tools">+ Threat modeling</span></div>
             <div class="step"><h3>CODE</h3><p>Code reviews, with fixes explained to the engineers who wrote the code.</p><span class="tools">+ Semgrep · code review</span></div>
             <div class="step"><h3>BUILD</h3><p>GitLab CI/CD security checks and shared scanning templates with global tuning baselines.</p><span class="tools">+ GitLab CI/CD</span></div>
-            <div class="step"><h3>TEST</h3><p>Authenticated DAST for Okta-protected apps, with scan credentials kept in managed secret stores.</p><span class="tools">+ DAST · Okta · secret stores</span></div>
+            <div class="step"><h3>TEST</h3><p>Authenticated DAST for Okta-protected apps, with scan credentials kept in managed secret stores.</p><span class="tools">+ DAST · Okta · secrets</span></div>
             <div class="step"><h3>RUN</h3><p>Secure-by-default AWS and GCP patterns, tighter IAM and RBAC, restricted GKE control-plane access.</p><span class="tools">+ Terraform · AWS · GCP</span></div>
+        </div>
+
+        <div class="band-pipeline">
+            <div class="band-intro">
+                <h3 class="display">One queue for every finding</h3>
+                <p>The pipeline behind the guardrails: findings from every scanner are normalized, triaged with service context and routed back to the teams who own the fix.</p>
+            </div>
+            <figure class="panel" aria-labelledby="pipeline-title">
+                <div class="panel-head">
+                    <span class="badge">PIPELINE</span>
+                    <span class="panel-title" id="pipeline-title">Every scanner, one queue, fixes that ship</span>
+                </div>
+                <div class="panel-sub">Python Lambda forwarders, parsers and webhook receivers across AWS and GCP</div>
+                <ol class="flow">
+                    <li class="stage">
+                        <span class="stage-label">Sources</span>
+                        <ul class="feeds">
+                            <li><b>DAST</b><span>Authenticated scans of Okta-protected apps</span></li>
+                            <li><b>SAST</b><span>Semgrep code scanning</span></li>
+                            <li><b>SCA</b><span>Dependency findings from multiple SCA tools</span></li>
+                        </ul>
+                    </li>
+                    <li class="stage">
+                        <span class="stage-label">Normalize</span>
+                        <p>Findings from every DAST and SCA tool mapped into one format</p>
+                    </li>
+                    <li class="stage">
+                        <span class="stage-label">Triage</span>
+                        <div class="hi-card">
+                            <b>Centralized vulnerability management platform</b>
+                            <span>AI-augmented triage, prioritized with service context</span>
+                        </div>
+                    </li>
+                    <li class="stage">
+                        <span class="stage-label">Ship</span>
+                        <ul class="outs">
+                            <li>+ Remediation guidance engineers can act on</li>
+                            <li>+ Automated retests and drift cleanup</li>
+                            <li>+ Alerting across AWS and GCP</li>
+                        </ul>
+                    </li>
+                </ol>
+                <div class="panel-foot">
+                    <span><b>✓</b>Terraform-managed, OIDC, IAM permission boundaries</span>
+                    <span><b>✓</b>Scan credentials in secret stores</span>
+                </div>
+            </figure>
         </div>
     </section>
 
