@@ -76,8 +76,8 @@
                         <span class="stage-label">Sources</span>
                         <ul class="feeds">
                             <li><b>DAST</b><span>Authenticated scans of Okta-protected apps</span></li>
-                            <li><b>SAST + SCA</b><span>Semgrep</span></li>
-                            <li><b>Pentests</b><span>Penetration test results</span></li>
+                            <li><b>SAST</b><span>Semgrep code scanning</span></li>
+                            <li><b>SCA</b><span>Dependency findings from multiple SCA tools</span></li>
                         </ul>
                     </li>
                     <li class="stage">
@@ -102,7 +102,7 @@
                 </ol>
                 <div class="panel-foot">
                     <span><b>✓</b>Terraform-managed, OIDC, IAM permission boundaries</span>
-                    <span><b>✓</b>Scan credentials in Vault</span>
+                    <span><b>✓</b>Scan credentials in secret stores</span>
                 </div>
             </figure>
         </div>
@@ -123,8 +123,8 @@
             <div class="w-row w-head"><span>Type</span><span>Work</span><span>Methods</span></div>
             <article class="w-row">
                 <span><b class="chip">PROGRAM</b></span>
-                <div><h3 class="w-title">Owned the enterprise DAST program</h3><p class="w-desc">Scanner migration and evaluation, authenticated scanning for Okta-protected apps, and scan credentials handled through Vault.</p></div>
-                <p class="w-tools">DAST · Okta · Vault</p>
+                <div><h3 class="w-title">Owned the enterprise DAST program</h3><p class="w-desc">Scanner migration and evaluation, authenticated scanning for Okta-protected apps, and scan credentials kept in managed secret stores such as AWS Secrets Manager and GitLab masked, protected CI/CD variables.</p></div>
+                <p class="w-tools">DAST · Okta · Secrets management</p>
             </article>
             <article class="w-row">
                 <span><b class="chip">REVIEW</b></span>
@@ -163,7 +163,7 @@
             <div class="step"><h3>DESIGN</h3><p>Threat models and secure design reviews for web, backend and cloud systems.</p><span class="tools">+ Threat modeling</span></div>
             <div class="step"><h3>CODE</h3><p>Code reviews, with fixes explained to the engineers who wrote the code.</p><span class="tools">+ Semgrep · code review</span></div>
             <div class="step"><h3>BUILD</h3><p>GitLab CI/CD security checks and shared scanning templates with global tuning baselines.</p><span class="tools">+ GitLab CI/CD</span></div>
-            <div class="step"><h3>TEST</h3><p>Authenticated DAST for Okta-protected apps, with scan credentials kept in Vault.</p><span class="tools">+ DAST · Okta · Vault</span></div>
+            <div class="step"><h3>TEST</h3><p>Authenticated DAST for Okta-protected apps, with scan credentials kept in managed secret stores.</p><span class="tools">+ DAST · Okta · secret stores</span></div>
             <div class="step"><h3>RUN</h3><p>Secure-by-default AWS and GCP patterns, tighter IAM and RBAC, restricted GKE control-plane access.</p><span class="tools">+ Terraform · AWS · GCP</span></div>
         </div>
     </section>
@@ -211,7 +211,7 @@
         </div>
         <div class="skills">
             <div><h3>AppSec program</h3><ul><li>Vulnerability management</li><li>Threat modeling</li><li>Secure design review</li><li>Code review</li><li>Security guardrails</li><li>Developer enablement</li></ul></div>
-            <div><h3>Testing</h3><ul><li>DAST, SAST and SCA</li><li>Penetration testing</li><li>LLM security testing</li><li>Burp Suite, OWASP ZAP</li><li>RapiDAST, Garak</li><li>Semgrep, Black Duck</li></ul></div>
+            <div><h3>Testing</h3><ul><li>DAST, SAST and SCA</li><li>LLM security testing</li><li>Burp Suite, OWASP ZAP</li><li>RapiDAST, Garak</li><li>Semgrep, Black Duck</li></ul></div>
             <div><h3>Cloud</h3><ul><li>AWS: Lambda, IAM, S3, VPC, API Gateway</li><li>GCP, GKE, Kubernetes</li><li>Terraform</li><li>Wiz</li><li>Cloud Armor, Imperva</li></ul></div>
             <div><h3>Automation</h3><ul><li>Python, Java, JavaScript</li><li>AI-augmented automation</li><li>GitLab CI/CD</li><li>Vault, Okta</li><li>Datadog</li></ul></div>
         </div>
