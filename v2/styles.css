@@ -180,7 +180,7 @@ h1 { font-size: calc(var(--content) * 0.19); line-height: 0.88; margin-left: -0.
 .outs { display: grid; gap: 3px; }
 .outs li { background: var(--add-bg); color: var(--add); padding: 3px 10px; }
 .panel-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px 20px; font-size: 13px; color: #C2C6C1; }
-.panel-foot b { color: var(--add); margin-right: 6px; }
+.panel-foot b { display: inline-block; color: var(--add); margin-right: 6px; }
 
 /* Code review example (hero) */
 .review { line-height: 1.75; font-variant-ligatures: none; }
@@ -197,7 +197,7 @@ h1 { font-size: calc(var(--content) * 0.19); line-height: 0.88; margin-left: -0.
 .ln.add code, .ln.add .sign { color: var(--add); }
 .ln.del { background: var(--del-bg); }
 .ln.del code, .ln.del .sign { color: var(--del); }
-.ln mark { background: var(--add-hi); color: #CFF8DD; }
+.ln mark { background: linear-gradient(var(--add-hi), var(--add-hi)) no-repeat; background-size: 100% 100%; color: #CFF8DD; }
 .note { margin: 12px 20px 12px 114px; background: var(--card-bg); color: var(--card-fg); padding: 14px 18px 16px; font-family: var(--sans); }
 .note-top { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
 .ava { width: 26px; height: 26px; display: grid; place-items: center; flex: none; background: var(--card-fg); color: var(--card-bg); font: 700 11px var(--mono); }
@@ -236,7 +236,7 @@ h2 { font-size: clamp(52px, 6.67vw, 112px); line-height: 0.92; }
 .band .kicker { color: var(--band-fg2); }
 .band-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
 .band-head p { max-width: 460px; font-size: 20px; line-height: 1.38; color: var(--band-fg2); }
-.rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 72px; border-top: 1px solid var(--band-line); }
+.rail { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 72px; border-top: 1px solid var(--band-line); }
 .step { padding: 26px 26px 0 0; position: relative; }
 .step::before { content: ""; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; background: var(--add); }
 .step h3 { font: 700 13px var(--mono); letter-spacing: 0.08em; color: var(--band-fg2); margin-bottom: 14px; }
@@ -287,6 +287,79 @@ h2 { font-size: clamp(52px, 6.67vw, 112px); line-height: 0.92; }
     html { scroll-behavior: auto; }
 }
 
+/* Motion. Nothing depends on it: the hero replay is CSS-only and ends on the normal state, and the
+   scroll effects (added by site.js as .in-view) only flash highlights on top of what is already
+   shown. Visitors who ask for reduced motion get the static page. */
+@media (prefers-reduced-motion: no-preference) {
+    /* Hero: replay the review once on load */
+    .review .ln.del { animation: del-bg 0.35s ease-out 0.4s both; }
+    .review .ln.del code, .review .ln.del .sign { animation: del-text 0.35s ease-out 0.4s both; }
+    .review .ln.a1 { animation: line-in 0.35s ease-out 0.8s both; }
+    .review .ln.a2 { animation: line-in 0.35s ease-out 0.95s both; }
+    .review .ln mark { animation: mark-sweep 0.45s ease-out 1.15s both; }
+    .review .note { animation: rise-in 0.4s ease-out 1.35s both; }
+    .review .ln.a3 { animation: line-in 0.35s ease-out 1.7s both; }
+    .review .panel-foot span { animation: rise-in 0.35s ease-out both; }
+    .review .panel-foot span:nth-child(1) { animation-delay: 2s; }
+    .review .panel-foot span:nth-child(2) { animation-delay: 2.25s; }
+    .review .panel-foot span:nth-child(1) b { animation: tick 0.45s ease-out 2.05s both; }
+    .review .panel-foot span:nth-child(2) b { animation: tick 0.45s ease-out 2.3s both; }
+
+    /* Pipeline: a pulse runs down the stages, then the outcomes light up */
+    .flow::after { content: ""; position: absolute; left: 21px; top: 22px; width: 7px; height: 7px; background: var(--add); box-shadow: 0 0 10px 2px rgba(134, 229, 168, 0.6); opacity: 0; pointer-events: none; }
+    .in-view .flow::after { animation: travel 1.6s ease-in-out 0.2s both; }
+    .in-view .stage-label::before { animation: flash 0.5s ease-out both; }
+    .in-view .stage:nth-child(1) .stage-label::before { animation-delay: 0.2s; }
+    .in-view .stage:nth-child(2) .stage-label::before { animation-delay: 0.6s; }
+    .in-view .stage:nth-child(3) .stage-label::before { animation-delay: 1s; }
+    .in-view .stage:nth-child(4) .stage-label::before { animation-delay: 1.4s; }
+    .in-view .hi-card { animation: glow 0.8s ease-out 1s both; }
+    .in-view .outs li { animation: row-flash 0.7s ease-out both; }
+    .in-view .outs li:nth-child(1) { animation-delay: 1.6s; }
+    .in-view .outs li:nth-child(2) { animation-delay: 1.75s; }
+    .in-view .outs li:nth-child(3) { animation-delay: 1.9s; }
+
+    /* Guardrails rail: a light runs along the line and each stage marker flashes in turn */
+    .rail::after { content: ""; position: absolute; top: -1px; left: 0; width: 20%; height: 1px; background: linear-gradient(90deg, transparent, var(--add), transparent); opacity: 0; pointer-events: none; }
+    .rail.in-view::after { animation: sweep 1.5s ease-in-out 0.1s both; }
+    .rail.in-view .step::before { animation: flash 0.5s ease-out both; }
+    .rail.in-view .step:nth-child(1)::before { animation-delay: 0.15s; }
+    .rail.in-view .step:nth-child(2)::before { animation-delay: 0.45s; }
+    .rail.in-view .step:nth-child(3)::before { animation-delay: 0.75s; }
+    .rail.in-view .step:nth-child(4)::before { animation-delay: 1.05s; }
+    .rail.in-view .step:nth-child(5)::before { animation-delay: 1.35s; }
+
+    /* Theme switch: the new theme grows out of the toggle (browsers with View Transitions) */
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    ::view-transition-new(root) { animation: theme-reveal 0.55s ease-in-out; }
+    .theme-toggle { transition: border-color 0.2s ease, transform 0.2s ease; }
+    .theme-toggle:hover { transform: rotate(15deg); }
+    .theme-toggle svg { animation: icon-in 0.4s ease-out; }
+
+    /* Hover */
+    .btn { transition: transform 0.15s ease, opacity 0.15s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .nav-links a, .doors a { background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size 0.25s ease, color 0.2s ease; }
+    .nav-links a:hover, .doors a:hover { background-size: 100% 1px; text-decoration: none; }
+    .w-row:not(.w-head) { position: relative; }
+    .w-row:not(.w-head)::before { content: ""; position: absolute; left: -16px; top: 22px; bottom: 22px; width: 3px; background: var(--fg); transform: scaleY(0); transform-origin: top; transition: transform 0.25s ease; }
+    .w-row:not(.w-head):hover::before { transform: scaleY(1); }
+}
+
+@keyframes del-bg { from { background-color: transparent; } }
+@keyframes del-text { from { color: var(--code); } }
+@keyframes line-in { from { opacity: 0; transform: translateX(-12px); } }
+@keyframes mark-sweep { from { background-size: 0% 100%; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes tick { 0% { transform: scale(0.2); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes travel { 0% { top: 22px; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: calc(100% - 30px); opacity: 0; } }
+@keyframes flash { 40% { transform: scale(1.7); box-shadow: 0 0 0 5px rgba(134, 229, 168, 0.25); } }
+@keyframes glow { 40% { box-shadow: 0 0 0 4px rgba(134, 229, 168, 0.45); } }
+@keyframes row-flash { 40% { background-color: var(--add-hi); } }
+@keyframes sweep { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(400%); opacity: 0; } }
+@keyframes theme-reveal { from { clip-path: circle(0 at var(--vt-x, 100%) var(--vt-y, 0)); } to { clip-path: circle(150vmax at var(--vt-x, 100%) var(--vt-y, 0)); } }
+@keyframes icon-in { from { opacity: 0; transform: rotate(-90deg) scale(0.6); } }
+
 /* Narrow windows and tablets */
 @media (max-width: 1000px) {
     .nav { grid-template-columns: 1fr auto; }
@@ -297,6 +370,7 @@ h2 { font-size: clamp(52px, 6.67vw, 112px); line-height: 0.92; }
     .sec-note, .band-head p { max-width: 560px; }
     .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; margin-top: 48px; border-top: 0; }
     .step { border-top: 1px solid var(--band-line); }
+    .rail::after { display: none; }
     .step p { min-height: 0; }
     .w-head { display: none; }
     .w-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -319,7 +393,7 @@ h2 { font-size: clamp(52px, 6.67vw, 112px); line-height: 0.92; }
     .panel-head { flex-wrap: wrap; gap: 8px 12px; padding: 14px; }
     .panel-title { font-size: 17px; text-wrap: balance; }
     .panel-sub { padding: 8px 14px; }
-    .flow::before { display: none; }
+    .flow::before, .flow::after { display: none; }
     .stage { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px; }
     .feeds li { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .ln { grid-template-columns: 26px 26px 16px minmax(0, 1fr); white-space: pre-wrap; }

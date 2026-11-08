@@ -115,8 +115,8 @@
                     <div class="ln"><i>14</i><i>14</i><span class="sign"> </span><code>    order_id = event["pathParameters"]["order_id"]</code></div>
                     <div class="ln"><i>15</i><i>15</i><span class="sign"> </span><code>    item = table.get_item(Key={"order_id": order_id}).get("Item")</code></div>
                     <div class="ln del"><i>16</i><i></i><span class="sign">−</span><code>    return {"statusCode": 200, "body": json.dumps(item)}</code></div>
-                    <div class="ln add"><i></i><i>16</i><span class="sign">+</span><code>    <mark>if item is None or item.get("owner_id") != claims["sub"]:</mark></code></div>
-                    <div class="ln add"><i></i><i>17</i><span class="sign">+</span><code>        return {"statusCode": 404}</code></div>
+                    <div class="ln add a1"><i></i><i>16</i><span class="sign">+</span><code>    <mark>if item is None or item.get("owner_id") != claims["sub"]:</mark></code></div>
+                    <div class="ln add a2"><i></i><i>17</i><span class="sign">+</span><code>        return {"statusCode": 404}</code></div>
                     <div class="note">
                         <div class="note-top">
                             <span class="ava">KT</span><span class="note-who">kerxiangteh</span>
@@ -124,7 +124,7 @@
                         </div>
                         <p>Any signed-in user can read someone else's order by changing the ID in the URL. This checks the order belongs to the caller and returns 404 either way, so IDs can't be probed.</p>
                     </div>
-                    <div class="ln add"><i></i><i>18</i><span class="sign">+</span><code>    return {"statusCode": 200, "body": json.dumps(item)}</code></div>
+                    <div class="ln add a3"><i></i><i>18</i><span class="sign">+</span><code>    return {"statusCode": 200, "body": json.dumps(item)}</code></div>
                 </div>
                 <div class="panel-foot">
                     <span><b>✓</b>test: another user's order returns 404</span>
@@ -181,7 +181,7 @@
             <div><span class="kicker">§ 02</span><h2 class="display">Guardrails,<br>not gates.</h2></div>
             <p>A finding fixes one bug. A guardrail ends the class. These are the ones I build into how teams already ship.</p>
         </div>
-        <div class="rail">
+        <div class="rail" data-animate>
             <div class="step"><h3>DESIGN</h3><p>Threat models and secure design reviews for web, backend and cloud systems.</p><span class="tools">+ Threat modeling</span></div>
             <div class="step"><h3>CODE</h3><p>Code reviews, with fixes explained to the engineers who wrote the code.</p><span class="tools">+ Semgrep · code review</span></div>
             <div class="step"><h3>BUILD</h3><p>GitLab CI/CD security checks and shared scanning templates with global tuning baselines.</p><span class="tools">+ GitLab CI/CD</span></div>
@@ -194,7 +194,7 @@
                 <h3 class="display">One queue for every finding</h3>
                 <p>The pipeline behind the guardrails: findings from every scanner are normalized, triaged with service context and routed back to the teams who own the fix.</p>
             </div>
-            <figure class="panel" aria-labelledby="pipeline-title">
+            <figure class="panel" aria-labelledby="pipeline-title" data-animate>
                 <div class="panel-head">
                     <span class="badge">PIPELINE</span>
                     <span class="panel-title" id="pipeline-title">Every scanner, one queue, fixes that ship</span>

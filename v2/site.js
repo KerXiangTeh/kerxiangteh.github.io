@@ -21,12 +21,39 @@
             var isDark = root.dataset.theme === 'dark';
             toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
         }
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         toggle.addEventListener('click', function () {
-            applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
-            try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* not saved, still switches */ }
-            renderToggle();
+            var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            function commit() {
+                applyTheme(next);
+                try { localStorage.setItem('theme', next); } catch (e) { /* not saved, still switches */ }
+                renderToggle();
+            }
+            if (document.startViewTransition && !reduceMotion) {
+                // Grow the new theme out of the toggle button (see theme-reveal in styles.css)
+                var r = toggle.getBoundingClientRect();
+                root.style.setProperty('--vt-x', Math.round(r.left + r.width / 2) + 'px');
+                root.style.setProperty('--vt-y', Math.round(r.top + r.height / 2) + 'px');
+                document.startViewTransition(commit);
+            } else {
+                commit();
+            }
         });
         renderToggle();
+
+        // One-shot highlight effects when the pipeline and the guardrails rail scroll into view.
+        // The content is already visible without them; this only adds the effect.
+        if (!reduceMotion && 'IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('in-view');
+                    observer.unobserve(entry.target);
+                });
+            }, { threshold: 0.35 });
+            document.querySelectorAll('[data-animate]').forEach(function (el) { observer.observe(el); });
+        }
 
         // Address is assembled at runtime so it isn't present in the raw HTML for scrapers.
         var address = ['contact', 'kerxiangteh.com'].join('@');
