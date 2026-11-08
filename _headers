@@ -1,4 +1,5 @@
-# Response headers, applied by Cloudflare Pages (which reads this file from the site root).
+# Response headers, applied by Cloudflare (Workers static assets read this file from the site root
+# and don't serve it).
 # The CSP here is the pages' <meta> CSP plus frame-ancestors and upgrade-insecure-requests, which
 # only work as a header. Keep the shared parts in sync with the <meta> tags.
 /*
@@ -18,9 +19,6 @@
 /images/*
   Cache-Control: public, max-age=604800
 
-# Keep the pages.dev addresses out of search results
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
-
-https://:version.:project.pages.dev/*
+# Keep the Worker's workers.dev address (and its preview addresses) out of search results
+https://:worker.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
