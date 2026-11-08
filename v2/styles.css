@@ -1,8 +1,24 @@
 /* kerxiangteh.com v2 draft.
-   No web fonts or third-party assets: the font stacks use what the visitor's device already has
-   (Bahnschrift on Windows, Helvetica Neue on Apple devices), which keeps the CSP at 'self'.
-   Headlines use the condensed width of those fonts and scale with the content width; on a device
-   without a condensed face they wrap onto more lines instead of overflowing. */
+   Fonts are self-hosted from fonts/ (see fonts/README.txt for licenses), so there are no
+   third-party requests and the CSP stays at 'self'. Headlines use Archivo's condensed width and
+   scale with the content width; if the fonts fail to load, the fallbacks are condensed system
+   faces, and a device without one wraps headlines onto more lines instead of overflowing. */
+
+@font-face {
+    font-family: "Archivo";
+    src: url("fonts/archivo-variable-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/jetbrains-mono-variable-latin.woff2") format("woff2");
+    font-weight: 100 800;
+    font-style: normal;
+    font-display: swap;
+}
 
 /* Theme tokens. Dark is the default; light applies when <html data-theme="light">. */
 :root {
@@ -31,9 +47,9 @@
     --signal: #D8291C;
     --on-signal: #0E1012;
 
-    --display: "Bahnschrift", "Helvetica Neue", "Arial Narrow", sans-serif-condensed, system-ui, sans-serif;
-    --sans: system-ui, "Segoe UI", -apple-system, Roboto, Helvetica, Arial, sans-serif;
-    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --display: "Archivo", "Bahnschrift", "Helvetica Neue", "Arial Narrow", sans-serif-condensed, system-ui, sans-serif;
+    --sans: "Archivo", system-ui, "Segoe UI", -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
     /* Backgrounds run edge to edge; content stops growing at 1680px and stays centered */
     --gutter: max(clamp(20px, 3.9vw, 56px), calc((100vw - 1680px) / 2));
@@ -77,10 +93,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-of
 
 .display {
     font-family: var(--display);
-    font-weight: 700;
-    font-stretch: 75%;
-    font-variation-settings: "wdth" 75;
-    letter-spacing: -0.02em;
+    font-weight: 800;
+    font-stretch: 80%;
+    font-variation-settings: "wdth" 80;
+    letter-spacing: -0.03em;
     word-spacing: 0.04em;
 }
 
@@ -102,7 +118,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-of
     padding: 18px var(--gutter);
     border-bottom: 1px solid var(--rule-strong);
 }
-.brand { font-family: var(--display); font-weight: 700; font-stretch: 85%; font-variation-settings: "wdth" 85; font-size: 25px; letter-spacing: -0.01em; }
+.brand { font-family: var(--display); font-weight: 800; font-stretch: 88%; font-variation-settings: "wdth" 88; font-size: 24px; letter-spacing: -0.01em; }
 .nav-links { display: flex; flex-wrap: wrap; gap: 8px 32px; font: 500 14px var(--mono); }
 .nav-links a { color: var(--fg2); }
 .nav-links a:hover { color: var(--fg); }
@@ -118,8 +134,10 @@ html:not(.js) .theme-toggle { display: none; }
 /* Hero */
 .hero { padding: 44px var(--gutter) 0; }
 .eyebrow { font: 500 14px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg2); margin-bottom: 22px; }
-h1 { font-size: calc(var(--content) * 0.2); line-height: 0.88; margin-left: -0.04em; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 392fr) minmax(0, 880fr); gap: 56px; margin-top: 56px; align-items: start; }
+h1 { font-size: calc(var(--content) * 0.19); line-height: 0.88; margin-left: -0.04em; }
+.plain { max-width: 900px; margin-top: 32px; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.3; font-weight: 500; text-wrap: balance; }
+.plain span { display: block; margin-bottom: 8px; font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg2); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 392fr) minmax(0, 880fr); gap: 56px; margin-top: 48px; align-items: start; }
 .who { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
 .avatar { width: 72px; height: 72px; flex: none; border-radius: 50%; object-fit: cover; object-position: center 25%; background: var(--panel); }
 .who strong { display: block; font-size: 20px; line-height: 1.25; }
@@ -221,7 +239,7 @@ h2 { font-size: clamp(52px, 6.67vw, 112px); line-height: 0.92; }
 
 /* Closing */
 .end { margin-top: 112px; background: var(--signal); color: var(--on-signal); padding: 68px var(--gutter) 26px; }
-.end h2 { font-size: calc(var(--content) * 0.104); line-height: 0.92; margin-left: -0.04em; text-wrap: balance; }
+.end h2 { font-size: calc(var(--content) * 0.099); line-height: 0.92; margin-left: -0.04em; text-wrap: balance; }
 .end a:focus-visible { outline-color: var(--on-signal); }
 .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 56px; border-top: 2px solid var(--on-signal); padding-top: 20px; }
 .doors h3 { font-size: 18px; font-weight: 500; line-height: 1.3; margin-bottom: 10px; }

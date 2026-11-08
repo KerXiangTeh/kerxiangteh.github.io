@@ -3,9 +3,16 @@
 // so a visitor's choice carries over between the two pages.
 (function () {
     var root = document.documentElement;
+    var themeColors = { dark: '#0E1012', light: '#EEEFEA' };
+    function applyTheme(theme) {
+        root.dataset.theme = theme;
+        // Match the browser UI (mobile address bar) to the page background
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', themeColors[theme]);
+    }
     var saved = null;
     try { saved = localStorage.getItem('theme'); } catch (e) { /* storage blocked: keep the default */ }
-    root.dataset.theme = saved === 'light' ? 'light' : 'dark';
+    applyTheme(saved === 'light' ? 'light' : 'dark');
     root.classList.add('js');
 
     document.addEventListener('DOMContentLoaded', function () {
@@ -15,7 +22,7 @@
             toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
         }
         toggle.addEventListener('click', function () {
-            root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
             try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* not saved, still switches */ }
             renderToggle();
         });
