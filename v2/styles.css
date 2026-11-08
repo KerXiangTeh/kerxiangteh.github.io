@@ -139,24 +139,28 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-of
 html:not(.js) .theme-toggle { display: none; }
 
 /* Hero */
-.hero { padding: 44px var(--gutter) 0; }
+.hero { padding: 30px var(--gutter) 0; }
 .eyebrow { font: 500 14px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg2); margin-bottom: 22px; }
-h1 { font-size: calc(var(--content) * 0.19); line-height: 0.88; margin-left: -0.04em; }
-.plain { max-width: 900px; margin-top: 32px; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.3; font-weight: 500; text-wrap: balance; }
+/* Sized to fill the hero's left column, so the review panel sits beside it on first load */
+h1 { font-size: calc((var(--content) - 56px) * 0.078); line-height: 0.9; margin-left: -0.04em; }
+.plain { max-width: 640px; margin-top: 26px; font-size: clamp(19px, 1.45vw, 25px); line-height: 1.3; font-weight: 500; text-wrap: balance; }
 .plain span { display: block; margin-bottom: 8px; font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg2); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 392fr) minmax(0, 880fr); gap: 56px; margin-top: 48px; align-items: start; }
-.who { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+.who { display: flex; align-items: center; gap: 16px; margin: 32px 0 0; }
 .avatar { width: 72px; height: 72px; flex: none; border-radius: 50%; object-fit: cover; object-position: center 25%; background: var(--panel); }
 .who strong { display: block; font-size: 20px; line-height: 1.25; }
 .who span { font: 500 13px/1.4 var(--mono); color: var(--fg2); }
 .lede { font-size: clamp(20px, 1.6vw, 26px); line-height: 1.32; letter-spacing: -0.005em; text-wrap: pretty; }
-.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin: 30px 0 40px; }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin: 26px 0 0; }
 .btn { display: inline-block; background: var(--fg); color: var(--bg); padding: 15px 22px; font-weight: 600; font-size: 17px; line-height: 1.2; }
 .btn:hover { opacity: 0.88; }
 .tlink { font-weight: 600; font-size: 17px; border-bottom: 2px solid var(--fg); padding-bottom: 1px; }
 .facts div { display: grid; grid-template-columns: 76px 1fr; padding: 11px 0; border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.35; }
 .facts div:last-child { border-bottom: 1px solid var(--rule); }
 .facts dt { font: 500 12.5px/1.7 var(--mono); color: var(--fg2); text-transform: uppercase; }
+.hero-about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; margin-top: 64px; align-items: start; }
+.hero-about .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.hero-about .facts div:nth-last-child(2) { border-bottom: 1px solid var(--rule); }
 
 /* Pipeline panel */
 .panel { background: var(--panel); color: var(--code); border: 1px solid var(--panel-line); font: 400 clamp(13px, 1.04vw, 16px)/1.6 var(--mono); }
@@ -183,7 +187,7 @@ h1 { font-size: calc(var(--content) * 0.19); line-height: 0.88; margin-left: -0.
 .panel-foot b { display: inline-block; color: var(--add); margin-right: 6px; }
 
 /* Code review example (hero) */
-.review { line-height: 1.75; font-variant-ligatures: none; }
+.review { line-height: 1.68; font-variant-ligatures: none; }
 .panel-tag { margin-left: auto; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .review-file { display: flex; justify-content: space-between; gap: 16px; }
 .plus { color: var(--add); }
@@ -346,6 +350,17 @@ h2 { font-size: clamp(52px, 6.67vw, 112px); line-height: 0.92; }
     .w-row:not(.w-head):hover::before { transform: scaleY(1); }
 }
 
+/* On narrow screens the review panel starts below the fold, so hold its replay until site.js marks
+   it as scrolled into view. Only applies when site.js is running (.js); it marks everything as in
+   view straight away if the browser can't watch scrolling. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 1000px) {
+    .js .review:not(.in-view) .ln,
+    .js .review:not(.in-view) .ln *,
+    .js .review:not(.in-view) .note,
+    .js .review:not(.in-view) .panel-foot span,
+    .js .review:not(.in-view) .panel-foot b { animation-play-state: paused; }
+}
+
 @keyframes del-bg { from { background-color: transparent; } }
 @keyframes del-text { from { color: var(--code); } }
 @keyframes line-in { from { opacity: 0; transform: translateX(-12px); } }
@@ -365,6 +380,8 @@ h2 { font-size: clamp(52px, 6.67vw, 112px); line-height: 0.92; }
     .nav { grid-template-columns: 1fr auto; }
     .nav-links { grid-column: 1 / -1; order: 3; }
     .hero-grid, .split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    h1 { font-size: calc(var(--content) * 0.15); }
+    .hero-about { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 48px; }
     .band-pipeline { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 64px; }
     .sec-head, .band-head { flex-direction: column; align-items: flex-start; gap: 20px; }
     .sec-note, .band-head p { max-width: 560px; }
@@ -386,7 +403,8 @@ h2 { font-size: clamp(52px, 6.67vw, 112px); line-height: 0.92; }
     .strip > span:nth-of-type(2), .strip > span:nth-of-type(4) { display: none; }
     .nav-links { gap: 6px 18px; font-size: 13px; }
     .hero { padding-top: 28px; }
-    .hero-grid { margin-top: 32px; }
+    .hero-about .facts { grid-template-columns: minmax(0, 1fr); }
+    .hero-about .facts div:nth-last-child(2) { border-bottom: 0; }
     .ledger { grid-template-columns: minmax(0, 1fr); margin-top: 48px; }
     .ledger > div { border-left: 0; padding-left: 0; }
     .ledger > div + div { border-top: 1px solid var(--rule); }

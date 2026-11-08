@@ -42,8 +42,9 @@
         });
         renderToggle();
 
-        // One-shot highlight effects when the pipeline and the guardrails rail scroll into view.
-        // The content is already visible without them; this only adds the effect.
+        // One-shot effects when the pipeline, the guardrails rail and (on narrow screens) the review
+        // panel scroll into view. The content is visible without them; this only adds the effect.
+        var animated = document.querySelectorAll('[data-animate]');
         if (!reduceMotion && 'IntersectionObserver' in window) {
             var observer = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
@@ -52,7 +53,10 @@
                     observer.unobserve(entry.target);
                 });
             }, { threshold: 0.35 });
-            document.querySelectorAll('[data-animate]').forEach(function (el) { observer.observe(el); });
+            animated.forEach(function (el) { observer.observe(el); });
+        } else {
+            // Can't watch scrolling: mark everything as in view so nothing waits on it
+            animated.forEach(function (el) { el.classList.add('in-view'); });
         }
 
         // Address is assembled at runtime so it isn't present in the raw HTML for scrapers.
