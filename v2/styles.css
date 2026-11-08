@@ -50,8 +50,8 @@
     /* Panels inside the Approach band need to stand apart from the band itself */
     --panel-in-band: #0E1012;
 
+    /* Red is reserved for danger: the INCIDENT tag (removed diff lines use --del) */
     --signal: #D8291C;
-    --on-signal: #0E1012;
 
     --display: "Archivo", "Bahnschrift", "Helvetica Neue", "Arial Narrow", sans-serif-condensed, system-ui, sans-serif;
     --sans: "Archivo", system-ui, "Segoe UI", -apple-system, Roboto, Helvetica, Arial, sans-serif;
@@ -83,7 +83,8 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+/* scroll-padding keeps section headings clear of the sticky nav when jumping to them */
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 body {
     background: var(--bg);
     color: var(--fg);
@@ -120,15 +121,23 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-of
 .strip a { color: #fff; border-bottom: 1px solid #6B7076; padding-bottom: 2px; }
 
 /* Nav */
+/* Sticky: the nav follows you down the page (the TLP strip above it scrolls away) */
 .nav {
+    position: sticky; top: 0; z-index: 20;
     display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px 40px;
     padding: 18px var(--gutter);
     border-bottom: 1px solid var(--rule-strong);
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
 }
 .brand { font-family: var(--display); font-weight: 800; font-stretch: 88%; font-variation-settings: "wdth" 88; font-size: 24px; letter-spacing: -0.01em; }
 .nav-links { display: flex; flex-wrap: wrap; gap: 8px 32px; font: 500 14px var(--mono); }
-.nav-links a { color: var(--fg2); }
+.nav-links a { color: var(--fg2); padding-bottom: 3px; }
 .nav-links a:hover { color: var(--fg); }
+/* The section currently in view (set by site.js) */
+.nav-links a.active { color: var(--fg); box-shadow: inset 0 -2px 0 var(--add); }
 .theme-toggle {
     width: 38px; height: 38px; display: grid; place-items: center;
     background: transparent; color: var(--fg); border: 1px solid var(--rule); cursor: pointer;
@@ -278,14 +287,17 @@ h2 { font-size: clamp(52px, 6.67vw, 112px); line-height: 0.92; }
 .foundation strong { color: var(--fg); }
 
 /* Closing */
-.end { margin-top: 112px; background: var(--signal); color: var(--on-signal); padding: 68px var(--gutter) 26px; }
+/* Same dark surface as the Approach band, with the green "added line" accent used across the page */
+.end { margin-top: 112px; background: var(--band-bg); color: var(--band-fg); padding: 72px var(--gutter) 26px; border-top: 1px solid var(--band-line); }
 .end h2 { font-size: calc(var(--content) * 0.099); line-height: 0.92; margin-left: -0.04em; text-wrap: balance; }
-.end a:focus-visible { outline-color: var(--on-signal); }
-.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 56px; border-top: 2px solid var(--on-signal); padding-top: 20px; }
-.doors h3 { font-size: 18px; font-weight: 500; line-height: 1.3; margin-bottom: 10px; }
+.end h2 em { font-style: normal; color: var(--add); }
+.end a:focus-visible { outline-color: var(--band-fg); }
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 56px; border-top: 1px solid var(--band-line); padding-top: 20px; }
+.doors h3 { font-size: 18px; font-weight: 500; line-height: 1.3; margin-bottom: 10px; color: var(--band-fg2); }
 .doors a { display: block; width: fit-content; font: 700 16px/1.7 var(--mono); }
+.doors a::before { content: "+ "; color: var(--add); }
 .doors a:hover { text-decoration: underline; }
-.colophon { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 64px; font: 500 13px var(--mono); }
+.colophon { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 64px; font: 500 13px var(--mono); color: var(--band-fg2); }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -401,7 +413,11 @@ h2 { font-size: clamp(52px, 6.67vw, 112px); line-height: 0.92; }
 /* Phones */
 @media (max-width: 600px) {
     .strip > span:nth-of-type(2), .strip > span:nth-of-type(4) { display: none; }
-    .nav-links { gap: 6px 18px; font-size: 13px; }
+    /* Compact sticky nav: links stay on one row and scroll sideways if they don't fit */
+    .nav { padding-top: 10px; padding-bottom: 10px; gap: 8px 16px; }
+    .nav-links { flex-wrap: nowrap; gap: 10px; font-size: 12px; overflow-x: auto; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { white-space: nowrap; padding: 4px 0 5px; }
     .hero { padding-top: 28px; }
     .hero-about .facts { grid-template-columns: minmax(0, 1fr); }
     .hero-about .facts div:nth-last-child(2) { border-bottom: 0; }

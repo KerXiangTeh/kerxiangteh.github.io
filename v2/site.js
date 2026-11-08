@@ -59,6 +59,36 @@
             animated.forEach(function (el) { el.classList.add('in-view'); });
         }
 
+        // Highlight the nav link for the part of the page being read: the last section heading
+        // (or the resume box) that has scrolled above 35% of the screen. At the very bottom of the
+        // page, the last one (Contact) wins. Targets are sorted by their position on the page,
+        // because the menu order (Skills before Resume) differs from the page order.
+        var marks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a')).map(function (a) {
+            var target = document.getElementById(a.getAttribute('href').slice(1));
+            return { link: a, el: target && (target.querySelector('h2') || target) };
+        }).filter(function (m) { return m.el; }).sort(function (a, b) {
+            return a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+        });
+        var ticking = false;
+        function renderActive() {
+            ticking = false;
+            var line = window.innerHeight * 0.35;
+            var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+            var active = null;
+            marks.forEach(function (m) { if (m.el.getBoundingClientRect().top <= line) active = m; });
+            if (atBottom && marks.length) active = marks[marks.length - 1];
+            marks.forEach(function (m) {
+                var on = m === active;
+                m.link.classList.toggle('active', on);
+                if (on) m.link.setAttribute('aria-current', 'location'); else m.link.removeAttribute('aria-current');
+            });
+        }
+        window.addEventListener('scroll', function () {
+            if (!ticking) { ticking = true; window.requestAnimationFrame(renderActive); }
+        }, { passive: true });
+        window.addEventListener('resize', renderActive);
+        renderActive();
+
         // Address is assembled at runtime so it isn't present in the raw HTML for scrapers.
         var address = ['contact', 'kerxiangteh.com'].join('@');
         document.querySelectorAll('.email-link').forEach(function (link) {
