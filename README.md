@@ -14,7 +14,6 @@ Personal portfolio and resume for Ker Xiang Teh, Application Security Engineer, 
 | `.well-known/security.txt` | Security contact (RFC 9116). |
 | `_headers` | Security headers and caching, applied by Cloudflare Pages. |
 | `robots.txt`, `sitemap.xml` | Search engine files. |
-| `CNAME` | Custom domain for GitHub Pages. Delete it once GitHub Pages is turned off. |
 
 There is no build step: plain HTML, CSS, and a small amount of vanilla JavaScript with no third-party requests. There are no inline scripts or styles, so both pages run under a Content-Security-Policy of `default-src 'self'` (plus Cloudflare Web Analytics). The policy is set in a `<meta>` tag in each page and again in `_headers`, which also adds `frame-ancestors` and `upgrade-insecure-requests` (they only work as a header); keep the shared parts in sync.
 
