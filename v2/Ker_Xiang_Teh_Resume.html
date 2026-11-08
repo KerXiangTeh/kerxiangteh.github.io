@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Draft copy for review: remove this line if it replaces the main resume. -->
+<meta name="robots" content="noindex">
+<title>Ker Xiang Teh - Resume</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f0f0f0; color: #1a1a1a; line-height: 1.45; }
+  .page { max-width: 850px; margin: 1.5rem auto; background: #fff; padding: 2.2rem 2.6rem; box-shadow: 0 1px 6px rgba(0,0,0,0.08); }
+
+  .header { border-bottom: 2.5px solid #2563eb; padding-bottom: 0.6rem; margin-bottom: 0.7rem; }
+  .header h1 { font-weight: 300; font-size: 2rem; letter-spacing: -0.03em; color: #111; line-height: 1.2; }
+  .header .role { font-size: 1rem; font-weight: 500; color: #555; margin-bottom: 0.35rem; }
+  .contact { display: flex; flex-wrap: wrap; gap: 0.35rem 1.3rem; font-size: 12px; color: #666; }
+  .contact span::before { content: ''; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: #2563eb; margin-right: 0.4rem; vertical-align: middle; position: relative; top: -1px; }
+  .contact a { color: inherit; text-decoration: none; }
+  .contact a:hover { color: #2563eb; text-decoration: underline; }
+
+  .sec-title { font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.11em; color: #2563eb; border-bottom: 1px solid #e0e0e0; padding-bottom: 0.2rem; margin: 0.75rem 0 0.4rem; }
+
+  .summary { font-size: 12.5px; color: #333; line-height: 1.55; }
+
+  .skill-line { font-size: 12px; color: #333; margin-bottom: 0.15rem; }
+  .skill-line strong { color: #111; }
+
+  .job { margin-bottom: 0.6rem; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.3rem; }
+  .job-left { font-size: 13.5px; }
+  .jt { font-weight: 700; }
+  .jc { font-weight: 600; color: #2563eb; }
+  .job-date { font-size: 11.5px; color: #777; white-space: nowrap; }
+  .job-sub { font-size: 11.5px; color: #555; font-style: italic; margin-top: 0.05rem; }
+  .job ul { margin: 0.2rem 0 0 1.15rem; padding: 0; }
+  .job li { font-size: 12px; margin-bottom: 0.1rem; line-height: 1.45; }
+
+  .edu { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 1rem; margin-bottom: 0.2rem; font-size: 12.5px; }
+  .edu strong { font-weight: 700; }
+  .edu-deg { color: #555; }
+  .edu-date { font-size: 11.5px; color: #777; }
+  .edu-note { font-size: 12px; color: #555; margin-top: 0.15rem; }
+
+  @media (max-width: 600px) {
+    .page { padding: 1.2rem 1rem; }
+    .job-head, .edu { flex-direction: column; }
+  }
+
+  /* Must stay last: equal-specificity screen rules above would otherwise override these */
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    @page { margin: 0.45in 0.55in; size: letter; }
+    body { background: #fff; }
+    .page { box-shadow: none; border: none; margin: 0; padding: 0; max-width: none; }
+    .job li, .job-head, .edu { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="header">
+    <h1>Ker Xiang Teh</h1>
+    <div class="role">Application Security Engineer</div>
+    <div class="contact">
+      <span>Waco, Texas</span>
+      <span><a class="email-link" href="#">Email</a></span>
+      <span><a href="https://www.linkedin.com/in/kerxiangteh" target="_blank" rel="noopener">linkedin.com/in/kerxiangteh</a></span>
+      <span><a href="https://kerxiangteh.com" target="_blank" rel="noopener">kerxiangteh.com</a></span>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="sec-title">Professional Summary</h2>
+    <p class="summary">Application Security Engineer with 3+ years in enterprise AppSec and an IT background since 2016. Builds the vulnerability management pipelines and shared guardrails that engineering teams adopt, so whole classes of defects stop recurring. Hands-on with Python, AWS, GCP, Terraform, CI/CD security, and AI-augmented triage and prioritization.</p>
+  </section>
+
+  <section>
+    <h2 class="sec-title">Technical Skills</h2>
+    <p class="skill-line"><strong>AppSec:</strong> application security programs, vulnerability management pipelines, DAST / SAST / SCA, threat modeling, secure design review, code review, security guardrails, LLM security testing, developer enablement, mentorship</p>
+    <p class="skill-line"><strong>Cloud and automation:</strong> AWS (Lambda, IAM / least privilege, S3, VPC, API Gateway), GCP / GKE / Kubernetes, Terraform, Python, CI/CD security (GitLab), secrets management (Vault, AWS Secrets Manager), AI-augmented security automation</p>
+    <p class="skill-line"><strong>Security tooling:</strong> Black Duck · Wiz · Semgrep · OWASP ZAP · RapiDAST · Burp Suite · Garak · Imperva · Cloud Armor · Datadog · Okta</p>
+  </section>
+
+  <section>
+    <h2 class="sec-title">Professional Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-left"><span class="jt">Application Security Engineer</span> &middot; <span class="jc">H-E-B, LP</span></div>
+        <div class="job-date">Jun 2023 – Present &middot; Texas</div>
+      </div>
+      <p class="job-sub">AppSec team, Digital Security Architecture &amp; Engineering, at one of the largest privately held companies in the US</p>
+      <ul>
+        <li>Owned the enterprise DAST program: scanner migration and evaluation, authenticated scanning for Okta-protected apps, and scan credentials in managed secret stores (AWS Secrets Manager, GitLab masked and protected CI/CD variables).</li>
+        <li>Built guardrails that scaled beyond AppSec: pipeline standards, Terraform-managed scanning infrastructure with OIDC and IAM permission boundaries, GitLab CI/CD security checks, shared scanning templates, and secure-by-default AWS and GCP patterns.</li>
+        <li>Wrote the Python Lambda forwarders, parsers, and webhook receivers that normalize DAST and SCA findings into one vulnerability management platform, with AI-augmented triage, remediation guidance, retests, and alerting across AWS and GCP.</li>
+        <li>Triaged DAST, SAST, and SCA (Semgrep) findings and partnered with owning teams to ship and verify fixes.</li>
+        <li>Led the external live security test of an API gateway externalization (WAF bypass, fail-open, load, Burp Suite payload, container reachability, and TLS testing), coordinating with source and IAM reviewers to close gaps.</li>
+        <li>Led security reviews and threat models for an internal data platform, a customer-facing web app, and a data self-service portal (code review plus UAT), and walked engineers through fixes in their Python Lambda code.</li>
+        <li>Extended RapiDAST with Garak to security-test an internal LLM application endpoint, and documented the results.</li>
+        <li>Responded to zero-days and npm supply-chain campaigns: triage, threat hunting, and remediation with owning teams.</li>
+        <li>Resolved 400+ AppSec engagements, rotated on-call for Semgrep, Vault, certificates, and DAST, mentored new team members, and wrote onboarding docs and guides that let teams self-serve.</li>
+        <li>Improved GCP posture: fewer false-positive findings, tighter IAM and RBAC, and restricted external GKE control-plane access.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-left"><span class="jt">Field Engineer</span> &middot; <span class="jc">Straight Edge Technology, Inc.</span></div>
+        <div class="job-date">Jul 2019 – Nov 2020 &middot; Corpus Christi, TX</div>
+      </div>
+      <p class="job-sub">Field Technician, Nov 2018 – Jul 2019</p>
+      <ul>
+        <li>Led issue resolution for enterprise MSP clients and mentored technicians; beat ticket targets by 20% as a technician.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-left"><span class="jt">Network Engineer</span> &middot; <span class="jc">Southern Networks</span></div>
+        <div class="job-date">Jun 2017 – Nov 2018 &middot; Corpus Christi, TX</div>
+      </div>
+      <p class="job-sub">Intern, Jun 2016 – Jun 2017</p>
+      <ul>
+        <li>Configured Cisco ASA firewalls, IDS/IPS, NAS, VPN, and access control for enterprise clients, and automated server backups.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title">Education</h2>
+    <div class="edu">
+      <div><strong>The University of Texas at San Antonio</strong> &middot; <span class="edu-deg">B.S. Computer Science, Software Engineering</span></div>
+      <div class="edu-date">May 2023</div>
+    </div>
+    <div class="edu">
+      <div><strong>Del Mar College</strong> &middot; <span class="edu-deg">A.S. Computer Science, Networking &amp; Security</span></div>
+      <div class="edu-date">May 2015</div>
+    </div>
+    <p class="edu-note">CS Tutor / Peer Leader, Level 3, UTSA (Aug 2021 – Mar 2023): led tutor workshops and tutored CS and Calculus.</p>
+  </section>
+</div>
+<script>
+  // Address is assembled at runtime so it isn't present in the raw HTML for scrapers.
+  const address = ['contact', 'kerxiangteh.com'].join('@');
+  const emailLink = document.querySelector('.email-link');
+  emailLink.href = 'mailto:' + address;
+  emailLink.textContent = address;
+</script>
+</body>
+</html>
