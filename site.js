@@ -59,6 +59,38 @@
             animated.forEach(function (el) { el.classList.add('in-view'); });
         }
 
+        // Narrow screens: the nav links scroll sideways. Show an arrow on each side that has hidden
+        // links (tapping it scrolls the row), and keep the highlighted link in view.
+        var row = document.querySelector('.nav-links');
+        var rowWrap = row && row.closest('.nav-scroll');
+        var scrollBehavior = reduceMotion ? 'auto' : 'smooth';
+        function updateRowEdges() {
+            var max = row.scrollWidth - row.clientWidth;
+            rowWrap.classList.toggle('can-left', row.scrollLeft > 2);
+            rowWrap.classList.toggle('can-right', row.scrollLeft < max - 2);
+        }
+        function revealInRow(link) {
+            if (!rowWrap || row.scrollWidth <= row.clientWidth) return;
+            var edge = 40; // width of an arrow, so the link isn't hidden underneath one
+            var left = link.offsetLeft, right = left + link.offsetWidth, target = null;
+            if (left - edge < row.scrollLeft) target = left - edge;
+            else if (right + edge > row.scrollLeft + row.clientWidth) target = right + edge - row.clientWidth;
+            if (target !== null) row.scrollTo({ left: Math.max(0, target), behavior: scrollBehavior });
+        }
+        if (rowWrap) {
+            row.addEventListener('scroll', updateRowEdges, { passive: true });
+            window.addEventListener('resize', updateRowEdges);
+            rowWrap.querySelectorAll('.nav-more').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    var direction = button.classList.contains('nav-more-left') ? -1 : 1;
+                    row.scrollBy({ left: direction * row.clientWidth * 0.6, behavior: scrollBehavior });
+                });
+            });
+            updateRowEdges();
+            // Link widths change once the web font loads
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateRowEdges);
+        }
+
         // Highlight the nav link for the part of the page being read: the last section heading
         // (or the resume box) that has scrolled above 35% of the screen. At the very bottom of the
         // page, the last one (Contact) wins. Targets are sorted by their position on the page,
@@ -69,7 +101,7 @@
         }).filter(function (m) { return m.el; }).sort(function (a, b) {
             return a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
         });
-        var ticking = false;
+        var ticking = false, lastActive = null;
         function renderActive() {
             ticking = false;
             var line = window.innerHeight * 0.35;
@@ -82,6 +114,11 @@
                 m.link.classList.toggle('active', on);
                 if (on) m.link.setAttribute('aria-current', 'location'); else m.link.removeAttribute('aria-current');
             });
+            if (active !== lastActive) {
+                if (active) revealInRow(active.link);
+                else if (rowWrap) row.scrollTo({ left: 0, behavior: scrollBehavior }); // back at the top
+            }
+            lastActive = active;
         }
         window.addEventListener('scroll', function () {
             if (!ticking) { ticking = true; window.requestAnimationFrame(renderActive); }
